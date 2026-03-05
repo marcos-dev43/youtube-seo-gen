@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube SEO Expert — Cyber Project IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #FF0033;
+    --red-dim: #cc0026;
+    --dark: #0a0a0a;
+    --card: #181818;
+    --border: #2a2a2a;
+    --text: #f0f0f0;
+    --muted: #888;
+    --green: #00e676;
+    --yellow: #ffea00;
+    --blue: #4285F4;
+    --blue-dim: #3367c7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,0,51,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,0,51,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  header { padding: 44px 0 32px; text-align: center; }
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,0,51,0.1);
+    border: 1px solid rgba(255,0,51,0.3);
+    border-radius: 4px;
+    padding: 6px 14px;
+    margin-bottom: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--red);
+    text-transform: uppercase;
+  }
+
+  .logo-dot {
+    width: 6px; height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: blink 1.4s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%,100%{opacity:1;transform:scale(1)}
+    50%{opacity:0.3;transform:scale(0.6)}
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 8vw, 70px);
+    letter-spacing: 2px;
+    line-height: 0.94;
+    color: #fff;
+  }
+  h1 span { color: var(--red); }
+
+  .subtitle {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+
+  .powered-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 22px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .gemini-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    background: rgba(66,133,244,0.1);
+    border: 1px solid rgba(66,133,244,0.25);
+    border-radius: 100px;
+    color: #7ab4ff;
+    font-size: 11px;
+  }
+
+  /* API KEY BANNER */
+  .key-banner {
+    background: linear-gradient(135deg, rgba(66,133,244,0.1), rgba(66,133,244,0.04));
+    border: 1px solid rgba(66,133,244,0.28);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .key-banner-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .key-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #7ab4ff;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .key-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+  .key-status.ok { background: rgba(0,230,118,0.1); color: var(--green); border: 1px solid rgba(0,230,118,0.25); }
+  .key-status.missing { background: rgba(255,234,0,0.1); color: var(--yellow); border: 1px solid rgba(255,234,0,0.25); }
+
+  .key-row { display: flex; gap: 8px; }
+
+  .key-input {
+    flex: 1;
+    background: #0e0e0e;
+    border: 1px solid rgba(66,133,244,0.3);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+    letter-spacing: 1px;
+    min-width: 0;
+  }
+  .key-input:focus { border-color: var(--blue); }
+
+  .btn-save-key {
+    padding: 10px 18px;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .btn-save-key:hover { background: var(--blue-dim); }
+
+  .btn-clear-key {
+    padding: 10px 14px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .btn-clear-key:hover { color: var(--red); border-color: var(--red); }
+
+  .key-hint {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1.6;
+  }
+  .key-hint a { color: #7ab4ff; text-decoration: none; }
+  .key-hint a:hover { text-decoration: underline; }
+
+  /* FORM CARD */
+  .input-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 26px;
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .input-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--red), transparent);
+  }
+
+  .field-group { margin-bottom: 18px; }
+
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 7px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  input[type="text"], textarea, select {
+    width: 100%;
+    background: #0e0e0e;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    transition: border-color 0.2s;
+    outline: none;
+    resize: none;
+  }
+  input[type="text"]:focus, textarea:focus, select:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(255,0,51,0.07);
+  }
+  select option { background: #1a1a1a; }
+
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:560px){ .row-2 { grid-template-columns: 1fr; } }
+
+  .btn-generate {
+    width: 100%;
+    padding: 15px;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn-generate:hover:not(:disabled) {
+    background: var(--red-dim);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(255,0,51,0.28);
+  }
+  .btn-generate:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+  .loader {
+    display: none;
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  #results { display: none; }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--red);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .result-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .result-card:hover { border-color: #333; }
+
+  .score-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .score-pill {
+    display: flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+  }
+  .score-pill.green { background: rgba(0,230,118,0.1); color: var(--green); border: 1px solid rgba(0,230,118,0.2); }
+  .score-pill.yellow { background: rgba(255,234,0,0.1); color: var(--yellow); border: 1px solid rgba(255,234,0,0.2); }
+  .score-pill.red-pill { background: rgba(255,0,51,0.1); color: var(--red); border: 1px solid rgba(255,0,51,0.2); }
+
+  .title-option {
+    background: #0e0e0e;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 16px;
+    margin-bottom: 9px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .title-option:hover { border-color: var(--red); background: rgba(255,0,51,0.04); }
+  .title-num { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--red); line-height: 1; min-width: 24px; }
+  .title-text { font-size: 14px; line-height: 1.5; }
+  .title-why { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+  .kw-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+  .kw-tag {
+    padding: 5px 12px; border-radius: 4px;
+    font-size: 12px; font-family: 'JetBrains Mono', monospace;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border); color: var(--text);
+  }
+  .kw-tag.primary {
+    background: rgba(255,0,51,0.1);
+    border-color: rgba(255,0,51,0.3);
+    color: #ff6680;
+  }
+
+  .desc-box, .tags-box {
+    background: #0e0e0e;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px 16px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #ccc;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+  .tags-box { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+
+  .hashtag-list { display: flex; flex-direction: column; gap: 5px; }
+  .hashtag-item { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6bbfff; }
+
+  .analysis-item {
+    display: flex; gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .analysis-item:last-child { border-bottom: none; }
+  .analysis-icon { font-size: 18px; min-width: 24px; }
+  .analysis-label { font-size: 11px; font-weight: 600; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+  .analysis-val { font-size: 14px; color: var(--text); margin-top: 3px; line-height: 1.55; }
+
+  .copy-btn {
+    position: absolute; top: 14px; right: 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 10px;
+    color: var(--muted);
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { background: rgba(255,255,255,0.1); color: var(--text); }
+
+  .error-box {
+    background: rgba(255,0,51,0.08);
+    border: 1px solid rgba(255,0,51,0.3);
+    border-radius: 8px;
+    padding: 13px 16px;
+    color: #ff6680;
+    font-size: 13px;
+    display: none;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  footer {
+    text-align: center;
+    padding-top: 36px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    border-top: 1px solid var(--border);
+  }
+  footer span { color: var(--red); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="logo-badge">
+      <div class="logo-dot"></div>
+      Cyber Project IA · YouTube SEO Expert
+    </div>
+    <h1>YOUTUBE<br><span>SEO GEN</span></h1>
+    <p class="subtitle">Especialista em Títulos Virais · SEO · CTR · Retenção</p>
+  </header>
+
+  <div class="powered-row">
+    Powered by <span class="gemini-badge">✦ Google Gemini</span>
+  </div>
+
+  <!-- API KEY BANNER -->
+  <div class="key-banner">
+    <div class="key-banner-top">
+      <div class="key-label">🔑 Google Gemini API Key</div>
+      <span class="key-status missing" id="keyStatus">⚠ Não configurada</span>
+    </div>
+    <div class="key-row">
+      <input type="password" class="key-input" id="keyInput" placeholder="Cole sua API Key aqui: AIza..." autocomplete="off" />
+      <button class="btn-save-key" id="btnSave" onclick="saveKey()">SALVAR</button>
+      <button class="btn-clear-key" onclick="clearKey()" title="Remover chave">✕</button>
+    </div>
+    <div class="key-hint">
+      🔒 Salva apenas no seu navegador. Nunca enviada a terceiros. &nbsp;·&nbsp;
+      <a href="https://aistudio.google.com/app/apikey" target="_blank">Obter chave gratuita no Google AI Studio →</a>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="input-card">
+    <div class="field-group">
+      <label>🎬 Título atual ou ideia do vídeo</label>
+      <input type="text" id="videoTitle" placeholder="Ex: Como ganhar dinheiro com IA em 2025" />
+    </div>
+
+    <div class="row-2">
+      <div class="field-group">
+        <label>📂 Nicho / Categoria</label>
+        <select id="niche">
+          <option value="">— Selecionar —</option>
+          <option>Finanças e Investimentos</option>
+          <option>Tecnologia e IA</option>
+          <option>Marketing Digital</option>
+          <option>Saúde e Bem-Estar</option>
+          <option>Educação / Tutoriais</option>
+          <option>Entretenimento</option>
+          <option>Games</option>
+          <option>Lifestyle / Vlogs</option>
+          <option>Fitness / Academia</option>
+          <option>Culinária</option>
+          <option>Viagens</option>
+          <option>Moda / Beleza</option>
+          <option>Negócios / Empreendedorismo</option>
+          <option>Música</option>
+          <option>Música Cristã / Gospel</option>
+          <option>Vídeo Cristão</option>
+          <option>Canal Dark</option>
+          <option>ASMR</option>
+          <option>Outro</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>🎯 Público-alvo</label>
+        <input type="text" id="audience" placeholder="Ex: iniciantes, 25-40 anos" />
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>📝 Contexto adicional (opcional)</label>
+      <textarea id="context" rows="3" placeholder="Descreva o conteúdo, tom, diferencial... Ex: trap gospel, letra de adoração, público jovem evangélico"></textarea>
+    </div>
+
+    <div class="error-box" id="errorBox"></div>
+
+    <button class="btn-generate" id="genBtn" onclick="generate()">
+      <span id="btnText">⚡ GERAR ANÁLISE COMPLETA</span>
+      <div class="loader" id="loader"></div>
+    </button>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results">
+
+    <p class="section-title">🏆 MELHORES TÍTULOS</p>
+    <div class="result-card">
+      <div class="score-row" id="scoreRow"></div>
+      <div id="titlesContainer"></div>
+    </div>
+
+    <p class="section-title">🔑 PALAVRAS-CHAVE SEO</p>
+    <div class="result-card">
+      <div class="kw-grid" id="keywordsContainer"></div>
+    </div>
+
+    <p class="section-title">📄 DESCRIÇÃO OTIMIZADA</p>
+    <div class="result-card">
+      <button class="copy-btn" onclick="copyText('descBox')">copiar</button>
+      <div class="desc-box" id="descBox"></div>
+    </div>
+
+    <p class="section-title"># HASHTAGS</p>
+    <div class="result-card">
+      <div class="hashtag-list" id="hashtagsContainer"></div>
+    </div>
+
+    <p class="section-title">🏷️ TAGS (horizontal)</p>
+    <div class="result-card">
+      <button class="copy-btn" onclick="copyText('tagsBox')">copiar</button>
+      <div class="tags-box" id="tagsBox"></div>
+    </div>
+
+    <p class="section-title">🔬 ANÁLISE DE PERFORMANCE</p>
+    <div class="result-card" id="analysisContainer"></div>
+
+    <p class="section-title">💡 SUGESTÕES DE MELHORIA</p>
+    <div class="result-card" id="suggestionsContainer"></div>
+
+  </div>
+
+  <footer>
+    <p>Desenvolvido por: <span>Cyber Project IA</span></p>
+  </footer>
+</div>
+
+<script>
+const LS_KEY = 'cyberproject_gemini_key';
+
+function loadKey() {
+  try {
+    const k = localStorage.getItem(LS_KEY) || '';
+    if (k) {
+      document.getElementById('keyInput').value = k;
+      setKeyStatus(true);
+    }
+  } catch(e) {}
+}
+
+function saveKey() {
+  const k = document.getElementById('keyInput').value.trim();
+  if (!k) { showError('Cole sua API Key antes de salvar.'); return; }
+  try { localStorage.setItem(LS_KEY, k); } catch(e) {}
+  setKeyStatus(true);
+  hideError();
+  const btn = document.getElementById('btnSave');
+  btn.textContent = '✓ SALVA!';
+  setTimeout(() => btn.textContent = 'SALVAR', 1800);
+}
+
+function clearKey() {
+  try { localStorage.removeItem(LS_KEY); } catch(e) {}
+  document.getElementById('keyInput').value = '';
+  setKeyStatus(false);
+}
+
+function setKeyStatus(ok) {
+  const el = document.getElementById('keyStatus');
+  if (ok) {
+    el.textContent = '✓ Configurada';
+    el.className = 'key-status ok';
+  } else {
+    el.textContent = '⚠ Não configurada';
+    el.className = 'key-status missing';
+  }
+}
+
+function getKey() {
+  try { return localStorage.getItem(LS_KEY) || document.getElementById('keyInput').value.trim(); }
+  catch(e) { return document.getElementById('keyInput').value.trim(); }
+}
+
+async function generate() {
+  const apiKey = getKey();
+  if (!apiKey) {
+    showError('Configure sua Gemini API Key antes de gerar. Cole a chave no campo acima e clique em SALVAR.');
+    document.getElementById('keyInput').focus();
+    return;
+  }
+
+  const title    = document.getElementById('videoTitle').value.trim();
+  const niche    = document.getElementById('niche').value;
+  const audience = document.getElementById('audience').value.trim();
+  const context  = document.getElementById('context').value.trim();
+
+  if (!title) { showError('Insira o título ou ideia do vídeo.'); return; }
+
+  setLoading(true);
+  hideError();
+  document.getElementById('results').style.display = 'none';
+
+  const prompt = `Você é um especialista sênior em YouTube SEO, algoritmos de recomendação, psicologia de clique e conteúdo viral. Analise os dados abaixo e retorne SOMENTE um JSON válido. Sem markdown, sem texto fora do JSON, sem blocos de código.
+
+DADOS:
+- Título/Ideia: "${title}"
+- Nicho: "${niche || 'Não informado'}"
+- Público: "${audience || 'Não informado'}"
+- Contexto: "${context || 'Não informado'}"
+
+JSON esperado:
+{
+  "scores": {"ctr": <0-100>, "seo": <0-100>, "retencao": <0-100>},
+  "titulos": [
+    {"titulo": "<máx 70 chars>", "motivo": "<razão em 1 frase>"},
+    {"titulo": "<título 2>", "motivo": "<razão>"},
+    {"titulo": "<título 3>", "motivo": "<razão>"},
+    {"titulo": "<título 4>", "motivo": "<razão>"},
+    {"titulo": "<título 5>", "motivo": "<razão>"}
+  ],
+  "keywords": {
+    "primarias": ["<kw1>","<kw2>","<kw3>","<kw4>"],
+    "secundarias": ["<kw1>","<kw2>","<kw3>","<kw4>","<kw5>","<kw6>"]
+  },
+  "descricao": "<130-180 palavras, humana, keyword principal no 1º parágrafo, tom natural>",
+  "hashtags": ["#tag1","#tag2","#tag3","#tag4","#tag5","#tag6","#tag7","#tag8"],
+  "tags": "<tag1, tag2, tag3, tag4, tag5, tag6, tag7, tag8, tag9, tag10, tag11, tag12, tag13, tag14, tag15>",
+  "analise": {
+    "ctr_analise": "<análise detalhada CTR>",
+    "retencao_analise": "<hook, estrutura, thumbnail>",
+    "seo_analise": "<volume, concorrência, posicionamento>",
+    "algoritmo": "<como o algoritmo reage>"
+  },
+  "melhorias": ["<melhoria 1>","<melhoria 2>","<melhoria 3>","<melhoria 4>"]
+}`;
+
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.7,
+            maxOutputTokens: 4096,
+            responseMimeType: 'application/json'
+          }
+        })
+      }
+    );
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      const msg = data?.error?.message || `Erro HTTP ${res.status}`;
+      if (res.status === 400) throw new Error('API Key inválida: ' + msg);
+      if (res.status === 403) throw new Error('Sem permissão. Verifique se habilitou a Gemini API no AI Studio.');
+      if (res.status === 429) throw new Error('Limite de requisições atingido. Aguarde alguns segundos.');
+      throw new Error(msg);
+    }
+
+    const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    if (!raw) throw new Error('Resposta vazia do Gemini. Tente novamente.');
+
+    const start = raw.indexOf('{');
+    const end   = raw.lastIndexOf('}');
+    if (start === -1 || end === -1) throw new Error('JSON não encontrado. Tente novamente.');
+
+    let json;
+    try {
+      json = JSON.parse(raw.slice(start, end + 1));
+    } catch(e) {
+      const clean = raw.slice(start, end + 1)
+        .replace(/[\x00-\x1F\x7F]/g, ' ')
+        .replace(/,(\s*[}\]])/g, '$1');
+      json = JSON.parse(clean);
+    }
+
+    renderResults(json);
+
+  } catch (err) {
+    showError('Erro: ' + err.message);
+  }
+
+  setLoading(false);
+}
+
+function renderResults(d) {
+  document.getElementById('scoreRow').innerHTML = `
+    <div class="score-pill ${sc(d.scores.ctr)}">⚡ CTR ${d.scores.ctr}%</div>
+    <div class="score-pill ${sc(d.scores.seo)}">🔍 SEO ${d.scores.seo}%</div>
+    <div class="score-pill ${sc(d.scores.retencao)}">🎯 Retenção ${d.scores.retencao}%</div>
+  `;
+
+  document.getElementById('titlesContainer').innerHTML =
+    (d.titulos||[]).map((t, i) => `
+      <div class="title-option" onclick="copyStr('${escStr(t.titulo)}', this)">
+        <div class="title-num">${i+1}</div>
+        <div>
+          <div class="title-text">${esc(t.titulo)}</div>
+          <div class="title-why">↳ ${esc(t.motivo)}</div>
+        </div>
+      </div>
+    `).join('');
+
+  const p = (d.keywords?.primarias||[]).map(k=>`<span class="kw-tag primary">${esc(k)}</span>`).join('');
+  const s = (d.keywords?.secundarias||[]).map(k=>`<span class="kw-tag">${esc(k)}</span>`).join('');
+  document.getElementById('keywordsContainer').innerHTML = p + s;
+
+  document.getElementById('descBox').textContent = d.descricao || '';
+
+  document.getElementById('hashtagsContainer').innerHTML =
+    (d.hashtags||[]).map(h=>`<div class="hashtag-item">${esc(h)}</div>`).join('');
+
+  document.getElementById('tagsBox').textContent = d.tags || '';
+
+  document.getElementById('analysisContainer').innerHTML = [
+    { icon:'⚡', label:'CTR',       val: d.analise?.ctr_analise },
+    { icon:'🎯', label:'Retenção',  val: d.analise?.retencao_analise },
+    { icon:'🔍', label:'SEO',       val: d.analise?.seo_analise },
+    { icon:'🤖', label:'Algoritmo', val: d.analise?.algoritmo }
+  ].map(a=>`
+    <div class="analysis-item">
+      <div class="analysis-icon">${a.icon}</div>
+      <div>
+        <div class="analysis-label">${a.label}</div>
+        <div class="analysis-val">${esc(a.val||'')}</div>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('suggestionsContainer').innerHTML =
+    (d.melhorias||[]).map((m,i)=>`
+      <div class="analysis-item">
+        <div class="analysis-icon" style="color:var(--yellow)">💡</div>
+        <div>
+          <div class="analysis-label">Melhoria ${i+1}</div>
+          <div class="analysis-val">${esc(m)}</div>
+        </div>
+      </div>
+    `).join('');
+
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('results').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function sc(v) {
+  v = Number(v)||0;
+  if (v >= 75) return 'green';
+  if (v >= 50) return 'yellow';
+  return 'red-pill';
+}
+
+function esc(s) {
+  return String(s||'')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function escStr(s) {
+  return String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+}
+
+function copyText(id) {
+  navigator.clipboard.writeText(document.getElementById(id).textContent).then(() => {
+    const btn = document.getElementById(id).previousElementSibling;
+    const orig = btn.textContent;
+    btn.textContent = '✓ copiado!';
+    btn.style.color = 'var(--green)';
+    setTimeout(() => { btn.textContent = orig; btn.style.color = ''; }, 2000);
+  });
+}
+
+function copyStr(text, el) {
+  navigator.clipboard.writeText(text).then(() => {
+    el.style.borderColor = 'var(--green)';
+    setTimeout(() => el.style.borderColor = '', 1500);
+  });
+}
+
+function setLoading(v) {
+  document.getElementById('genBtn').disabled = v;
+  document.getElementById('loader').style.display = v ? 'block' : 'none';
+  document.getElementById('btnText').style.display = v ? 'none' : 'inline';
+}
+
+function showError(msg) {
+  const b = document.getElementById('errorBox');
+  b.textContent = '⚠ ' + msg;
+  b.style.display = 'block';
+}
+
+function hideError() {
+  document.getElementById('errorBox').style.display = 'none';
+}
+
+loadKey();
+
+document.getElementById('videoTitle').addEventListener('keydown', e => {
+  if (e.key === 'Enter') generate();
+});
+document.getElementById('keyInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') saveKey();
+});
+</script>
+</body>
+</html>
